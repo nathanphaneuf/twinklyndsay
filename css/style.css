@@ -1,16 +1,20 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Jost:wght@400;500;600;700&family=Poppins:wght@300;400;500&display=swap');
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 :root {
-  --cream: #FDFAF5;
-  --black: #1A1713;
-  --accent: #C03A2B;
-  --light: #F2EDE4;
+  --cream: #FFFFFF;
+  --blush: #FFF0F5;
+  --black: #0D0B0A;
+  --accent: #D2042D;
+  --accent-dark: #A8021F;
+  --light: #FFF0F5;
   --gray: #7A746E;
-  --border: #DDD8D0;
+  --border: #EBD9DE;
   --font-display: 'Cormorant Garamond', Georgia, serif;
-  --font-body: 'DM Sans', system-ui, sans-serif;
+  --font-accent: 'Libre Caslon Text', Georgia, serif;
+  --font-heavy: 'Jost', 'Futura', sans-serif;
+  --font-body: 'Poppins', system-ui, sans-serif;
 }
 
 html { scroll-behavior: smooth; }
@@ -38,10 +42,10 @@ nav {
 }
 
 .nav-logo {
-  font-family: var(--font-display);
-  font-size: 1.35rem;
+  font-family: var(--font-heavy);
+  font-size: 1.25rem;
   font-weight: 600;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.04em;
   text-decoration: none;
   color: var(--black);
   text-transform: uppercase;
@@ -73,67 +77,74 @@ main { padding-top: 4.5rem; }
 .hero {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  min-height: 88vh;
+  min-height: 92vh;
 }
 
-.hero-text {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding: 5rem 4rem 5rem 5rem;
-}
-
-.hero-eyebrow {
-  font-size: 0.75rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--accent);
-  margin-bottom: 1.25rem;
-}
-
-.hero-title {
-  font-family: var(--font-display);
-  font-size: clamp(3rem, 5vw, 5.5rem);
-  font-weight: 300;
-  line-height: 1.05;
-  margin-bottom: 1.5rem;
-}
-
-.hero-title em { font-style: italic; }
-
-.hero-subtitle {
-  font-size: 1rem;
-  color: var(--gray);
-  max-width: 38ch;
-  margin-bottom: 2.5rem;
-  line-height: 1.8;
-}
-
-.hero-image {
+.hero-portrait {
   position: relative;
   overflow: hidden;
-  background: var(--light);
+  background: var(--black);
 }
 
-.hero-image img {
+.hero-portrait img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center top;
+  object-position: center 20%;
+  transform: scale(1.18);
+  transform-origin: center 30%;
+  will-change: transform;
 }
+
+.hero-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 5rem 4rem 5rem 5rem;
+  background: var(--blush);
+}
+
+.hero-name {
+  font-family: var(--font-accent);
+  font-weight: 700;
+  font-size: clamp(2.2rem, 3.4vw, 3.2rem);
+  line-height: 1.1;
+  margin-bottom: 0.5rem;
+}
+
+.hero-kicker {
+  font-family: var(--font-accent);
+  font-weight: 700;
+  font-size: clamp(1.6rem, 2.4vw, 2.2rem);
+  color: var(--black);
+  margin-bottom: 1.5rem;
+}
+
+.hero-subtitle {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  color: var(--black);
+  max-width: 46ch;
+  margin-bottom: 2.5rem;
+  line-height: 1.85;
+}
+
+.hero-subtitle + .hero-subtitle { margin-top: -1.5rem; }
 
 /* ── Buttons ── */
 .btn {
   display: inline-block;
-  padding: 0.85rem 2rem;
-  font-size: 0.75rem;
+  padding: 0.85rem 2.1rem;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
   font-weight: 500;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
+  letter-spacing: 0.06em;
   text-decoration: none;
+  border-radius: 999px;
   border: 1px solid var(--black);
   color: var(--black);
-  transition: background 0.2s, color 0.2s;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
 }
 
 .btn:hover { background: var(--black); color: var(--cream); }
@@ -144,7 +155,15 @@ main { padding-top: 4.5rem; }
   color: white;
 }
 
-.btn-accent:hover { background: #A0301F; border-color: #A0301F; color: white; }
+.btn-accent:hover { background: var(--accent-dark); border-color: var(--accent-dark); color: white; }
+
+.btn-outline-white {
+  background: transparent;
+  border-color: white;
+  color: white;
+}
+
+.btn-outline-white:hover { background: white; color: var(--accent); }
 
 /* ── Section base ── */
 section { padding: 6rem 5rem; }
@@ -167,96 +186,171 @@ section { padding: 6rem 5rem; }
 
 .section-title em { font-style: italic; }
 
-/* ── About section ── */
-.about { background: var(--light); }
+/* ── Resume ── */
+.resume { background: var(--blush); }
 
-.about-grid {
-  display: grid;
-  grid-template-columns: 1fr 1.6fr;
-  gap: 5rem;
-  align-items: start;
-  max-width: 1200px;
-  margin: 0 auto;
+.resume-inner { max-width: 1200px; margin: 0 auto; }
+
+.resume-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
 }
 
-.about-body p {
-  font-size: 1.05rem;
-  color: var(--gray);
-  margin-bottom: 1.25rem;
-  line-height: 1.85;
-}
-
-.about-body p:last-child { margin-bottom: 0; }
-
-/* ── Experience ── */
-.experience { background: var(--cream); }
-
-.experience-inner { max-width: 1200px; margin: 0 auto; }
-
-.exp-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1px;
-  background: var(--border);
-  border: 1px solid var(--border);
-  margin-top: 3rem;
-}
-
-.exp-item {
-  background: var(--cream);
-  padding: 2rem 2.5rem;
-}
-
-.exp-role {
-  font-family: var(--font-display);
-  font-size: 1.2rem;
-  font-weight: 600;
-  margin-bottom: 0.25rem;
-}
-
-.exp-company {
-  font-size: 0.8rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+.resume-title {
+  font-family: var(--font-accent);
+  font-weight: 700;
+  font-size: clamp(2.4rem, 4vw, 3.4rem);
   color: var(--accent);
-  margin-bottom: 0.5rem;
 }
 
-.exp-detail { font-size: 0.9rem; color: var(--gray); }
-
-/* ── Education ── */
-.education { background: var(--light); }
-.education-inner { max-width: 1200px; margin: 0 auto; }
-
-.edu-list { margin-top: 2.5rem; }
-
-.edu-item {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 2rem;
-  align-items: start;
-  padding: 1.75rem 0;
+.resume-contact {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  color: var(--black);
+  margin-bottom: 3rem;
+  padding-bottom: 2rem;
   border-bottom: 1px solid var(--border);
 }
 
-.edu-item:last-child { border-bottom: none; }
+.resume-contact a { color: var(--black); }
 
-.edu-year {
-  font-family: var(--font-display);
-  font-size: 0.9rem;
-  color: var(--gray);
-  white-space: nowrap;
-  padding-top: 0.2rem;
+.resume-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
 }
 
-.edu-degree {
+.resume-block { margin-bottom: 2.5rem; }
+.resume-block:last-child { margin-bottom: 0; }
+
+.resume-block-title {
   font-family: var(--font-display);
-  font-size: 1.3rem;
   font-weight: 600;
-  margin-bottom: 0.25rem;
+  font-size: 1.3rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border);
 }
 
-.edu-school { font-size: 0.9rem; color: var(--gray); }
+.resume-entry { margin-bottom: 1.5rem; }
+.resume-entry:last-child { margin-bottom: 0; }
+
+.resume-entry-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+.resume-entry-meta {
+  font-size: 0.78rem;
+  font-family: var(--font-body);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0.3rem 0 0.6rem;
+}
+
+.resume-block ul { padding-left: 1.25rem; }
+
+.resume-block li {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  color: var(--black);
+  line-height: 1.75;
+  margin-bottom: 0.35rem;
+}
+
+.resume-block li ul { margin-top: 0.35rem; }
+
+/* ── Cover Letter ── */
+.coverletter { background: var(--accent); }
+
+.coverletter-inner { max-width: 1200px; margin: 0 auto; }
+
+.coverletter-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-bottom: 3rem;
+}
+
+.coverletter-title {
+  font-family: var(--font-accent);
+  font-weight: 700;
+  font-size: clamp(2.4rem, 4vw, 3.4rem);
+  color: white;
+}
+
+.coverletter-card {
+  background: var(--blush);
+  padding: 3.5rem;
+}
+
+.coverletter-card p {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  color: var(--black);
+  line-height: 1.9;
+  margin-bottom: 1.4rem;
+}
+
+.coverletter-card p:last-child { margin-bottom: 0; }
+
+/* ── Teaching Credential Coursework ── */
+.coursework { background: var(--blush); }
+
+.coursework-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 0.9fr 1.3fr;
+  gap: 4rem;
+  align-items: start;
+}
+
+.coursework-heading {
+  font-family: var(--font-heavy);
+  font-weight: 700;
+  font-size: clamp(2.6rem, 4.5vw, 3.8rem);
+  line-height: 1.08;
+  text-transform: uppercase;
+  color: var(--black);
+}
+
+.coursework-block { margin-bottom: 2.5rem; }
+.coursework-block:last-child { margin-bottom: 0; }
+
+.coursework-school {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.25rem;
+  margin-bottom: 0.2rem;
+}
+
+.coursework-program {
+  font-size: 0.82rem;
+  font-family: var(--font-body);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 1rem;
+}
+
+.coursework-block ul { padding-left: 1.25rem; }
+
+.coursework-block li {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: var(--black);
+  margin-bottom: 0.4rem;
+}
 
 /* ── Contact ── */
 .contact { background: var(--black); color: var(--cream); text-align: center; }
@@ -293,20 +387,51 @@ section { padding: 6rem 5rem; }
 
 .contact-link-value { font-family: var(--font-display); font-size: 1.1rem; }
 
-/* ── Portfolio Hero ── */
-.page-hero {
-  padding: 5rem 5rem 3rem;
-  max-width: 800px;
+/* ── Statement Hero (crimson block + text panel) ── */
+.statement-hero {
+  display: grid;
+  grid-template-columns: 0.85fr 1.3fr;
 }
 
-.page-hero .section-title { margin-bottom: 1rem; }
-
-.page-hero p {
-  font-size: 1.05rem;
-  color: var(--gray);
-  max-width: 60ch;
-  line-height: 1.85;
+.statement-block {
+  background: var(--accent);
+  color: white;
+  padding: 4.5rem 3rem;
+  display: flex;
+  align-items: center;
 }
+
+.statement-heading {
+  font-family: var(--font-accent);
+  font-weight: 700;
+  font-size: clamp(2.2rem, 4vw, 3.2rem);
+  line-height: 1.15;
+  color: white;
+}
+
+.statement-heading.uppercase {
+  font-family: var(--font-heavy);
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+}
+
+.statement-body {
+  background: var(--blush);
+  padding: 4.5rem 4rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.statement-body p {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  color: var(--black);
+  line-height: 1.9;
+  margin-bottom: 1.25rem;
+}
+
+.statement-body p:last-child { margin-bottom: 0; }
 
 /* ── Gallery grid ── */
 .gallery-section { padding: 3rem 5rem 5rem; }
@@ -321,9 +446,10 @@ section { padding: 6rem 5rem; }
 }
 
 .gallery-section-title {
-  font-family: var(--font-display);
-  font-size: 1.6rem;
-  font-weight: 400;
+  font-family: var(--font-heavy);
+  font-weight: 700;
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+  letter-spacing: -0.01em;
 }
 
 .gallery-section-count { font-size: 0.75rem; color: var(--gray); letter-spacing: 0.1em; }
@@ -418,80 +544,37 @@ section { padding: 6rem 5rem; }
   white-space: nowrap;
 }
 
-/* ── Inside the Studio ── */
-.studio-intro { background: var(--light); }
-.studio-intro-inner {
-  max-width: 1200px;
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 5rem;
-  align-items: center;
-}
-
-.studio-intro-text p {
-  font-size: 1.05rem;
-  color: var(--gray);
-  margin-bottom: 1.25rem;
-  line-height: 1.85;
-}
-
-.studio-credentials {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-}
-
-.credential-tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  font-size: 0.8rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--gray);
-}
-
-.credential-tag::before {
-  content: '';
-  display: block;
-  width: 6px; height: 6px;
-  border-radius: 50%;
-  background: var(--accent);
-  flex-shrink: 0;
-}
-
-/* ── Lesson cards ── */
+/* ── Lesson Plans ── */
 .lessons { padding: 6rem 5rem; }
 .lessons-inner { max-width: 1200px; margin: 0 auto; }
 
-.lesson-cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 1.5rem;
-  margin-top: 3rem;
+.lessons-intro p {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  color: var(--black);
+  line-height: 1.9;
+  margin-bottom: 1.1rem;
+  max-width: 70ch;
 }
+
+.lesson-cards { margin-top: 3rem; }
 
 .lesson-card {
-  border: 1px solid var(--border);
-  padding: 2.5rem;
-  background: var(--cream);
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  transition: border-color 0.2s, box-shadow 0.2s;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: start;
+  gap: 2rem;
+  padding: 3rem 0;
+  border-top: 1px solid var(--border);
 }
 
-.lesson-card:hover {
-  border-color: var(--black);
-  box-shadow: 4px 4px 0 var(--light);
-}
+.lesson-cards .lesson-card:last-child { border-bottom: 1px solid var(--border); }
 
 .lesson-number {
-  font-family: var(--font-display);
-  font-size: 3rem;
-  font-weight: 300;
-  color: var(--border);
+  font-family: var(--font-accent);
+  font-size: 2.75rem;
+  font-weight: 700;
+  color: var(--accent);
   line-height: 1;
 }
 
@@ -500,26 +583,20 @@ section { padding: 6rem 5rem; }
   font-size: 1.5rem;
   font-weight: 600;
   line-height: 1.2;
+  margin-bottom: 0.75rem;
 }
 
-.lesson-desc { font-size: 0.9rem; color: var(--gray); line-height: 1.7; flex-grow: 1; }
-
-.lesson-download {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  text-decoration: none;
-  color: var(--accent);
-  transition: gap 0.2s;
-  margin-top: 0.5rem;
+.lesson-desc {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  color: var(--black);
+  line-height: 1.8;
+  margin-bottom: 0.75rem;
 }
 
-.lesson-download:hover { gap: 0.8rem; }
-.lesson-download::after { content: '→'; }
+.lesson-desc:last-of-type { margin-bottom: 0; }
+
+.lesson-card .btn { align-self: start; white-space: nowrap; }
 
 /* ── Teaching section ── */
 .teaching { background: var(--light); padding: 6rem 5rem; }
@@ -577,25 +654,28 @@ footer {
   .nav-links { gap: 1.5rem; }
 
   .hero { grid-template-columns: 1fr; }
-  .hero-text { padding: 3rem 2rem; }
-  .hero-image { min-height: 50vw; }
+  .hero-portrait { min-height: 60vw; }
+  .hero-info { padding: 3rem 2rem; }
 
   section { padding: 4rem 2rem; }
   .gallery-section { padding: 2rem 2rem 4rem; }
   .lessons { padding: 4rem 2rem; }
   .teaching { padding: 4rem 2rem; }
 
-  .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
-  .exp-grid { grid-template-columns: 1fr; }
-  .studio-intro-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+  .resume-columns { grid-template-columns: 1fr; gap: 2.5rem; }
+  .coverletter-card { padding: 2rem; }
+  .coursework-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+  .statement-hero { grid-template-columns: 1fr; }
+  .statement-block, .statement-body { padding: 3rem 2rem; }
+  .lesson-card { grid-template-columns: auto 1fr; }
+  .lesson-card .btn { grid-column: 1 / -1; justify-self: start; margin-top: 0.5rem; }
   .teaching-grid { grid-template-columns: 1fr; }
-  .page-hero { padding: 3rem 2rem 2rem; }
   footer { padding: 1.5rem 2rem; flex-direction: column; gap: 0.5rem; text-align: center; }
 }
 
 @media (max-width: 600px) {
   .nav-links { display: none; }
-  .hero-title { font-size: 2.5rem; }
+  .hero-name { font-size: 2.2rem; }
   .gallery-grid { grid-template-columns: 1fr 1fr; gap: 0.5rem; }
-  .lesson-cards { grid-template-columns: 1fr; }
+  .lesson-card { grid-template-columns: 1fr; }
 }

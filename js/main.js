@@ -24,6 +24,32 @@ function closeLightbox() {
   document.body.style.overflow = '';
 }
 
+// Hero portrait scroll zoom
+const heroPortraitImg = document.getElementById('hero-portrait-img');
+if (heroPortraitImg) {
+  const heroSection = heroPortraitImg.closest('.hero');
+  const MAX_SCALE = 1.18;
+  const MIN_SCALE = 1.0;
+  let ticking = false;
+
+  function updateHeroZoom() {
+    const rect = heroSection.getBoundingClientRect();
+    const progress = Math.min(Math.max(-rect.top / rect.height, 0), 1);
+    const scale = MAX_SCALE - (MAX_SCALE - MIN_SCALE) * progress;
+    heroPortraitImg.style.transform = `scale(${scale})`;
+    ticking = false;
+  }
+
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      requestAnimationFrame(updateHeroZoom);
+      ticking = true;
+    }
+  }, { passive: true });
+
+  updateHeroZoom();
+}
+
 // Active nav link
 const currentPage = location.pathname.split('/').pop() || 'index.html';
 document.querySelectorAll('.nav-links a').forEach(link => {
